@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="panel hero">
+  <div class="eyebrow">TRANSPARENT VISITOR ANALYTICS</div>
+  <h1>Добро пожаловать</h1>
+  <p>Владелец страницы хочет собрать небольшую техническую статистику, чтобы понимать, с каких устройств её открывают.</p>
+  <div class="notice">
+    <b>Какие данные будут сохранены, если вы согласитесь:</b>
+    <ul>
+      <li>тип устройства (телефон, планшет или компьютер);</li>
+      <li>название браузера и операционная система;</li>
+      <li>домен сайта, с которого вы перешли (если он доступен);</li>
+      <li>время посещения.</li>
+    </ul>
+    <p class="muted">IP-адрес, точная геолокация, пароли, контакты и файлы не собираются.</p>
+  </div>
+  <form method="post" action="/consent" class="actions">
+    <button name="choice" value="yes">Согласиться и продолжить</button>
+    <button name="choice" value="no" class="secondary">Не согласен</button>
+  </form>
+</section>
+{% endblock %}

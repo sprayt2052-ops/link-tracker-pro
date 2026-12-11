@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title or "Link Tracker PRO" }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="wrap">
+    <header><a class="brand" href="/">LINK TRACKER <span>PRO</span></a><a href="/admin">Админ-панель</a></header>
+    {% block content %}{% endblock %}
+    <footer>Сбор статистики — только после согласия посетителя.</footer>
+  </main>
+</body>
+</html>

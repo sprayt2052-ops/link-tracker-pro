@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="panel">
+  <div class="dashhead"><div><div class="eyebrow">CONTROL PANEL</div><h1>Посещения</h1><p class="muted">Всего записей: <b>{{ total }}</b> · показаны последние 500</p></div>
+  <div class="actions compact"><a class="button" href="/export.csv">Экспорт CSV</a><form method="post" action="/logout"><button class="secondary">Выйти</button></form></div></div>
+  <div class="table-wrap">
+  <table><thead><tr><th>ID</th><th>Время (UTC)</th><th>Браузер</th><th>ОС</th><th>Устройство</th><th>Источник</th></tr></thead>
+  <tbody>
+  {% for v in visits %}<tr><td>{{ v.id }}</td><td>{{ v.visited_at }}</td><td>{{ v.browser }}</td><td>{{ v.operating_system }}</td><td>{{ v.device }}</td><td>{{ v.referrer }}</td></tr>
+  {% else %}<tr><td colspan="6" class="muted">Пока нет согласившихся посетителей.</td></tr>{% endfor %}
+  </tbody></table></div>
+</section>
+{% endblock %}
